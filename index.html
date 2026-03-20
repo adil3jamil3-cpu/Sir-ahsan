@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eid Greeting for My Respected Teacher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --oxford-navy: #0A192F;
+            --navy-deep: #112240;
+            --champagne-gold: #C5A059;
+            --gold-light: #E6D5AC;
+            --ivory: #FFFFF0;
+            --parchment: #F5F5DC;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--oxford-navy);
+            overflow: hidden;
+            color: var(--ivory);
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            perspective: 1500px;
+        }
+
+        .layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .layer.active {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        .layer.exit-left {
+            transform: rotateY(-25deg) translateX(-50%) scale(0.9);
+            opacity: 0;
+            transform-origin: left center;
+        }
+
+        /* Layer 1: Respectful Greeting */
+        .layer-1 {
+            background: linear-gradient(135deg, var(--oxford-navy) 0%, var(--navy-deep) 100%);
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20rem;
+            opacity: 0.03;
+            color: var(--champagne-gold);
+            z-index: 1;
+            pointer-events: none;
+            font-family: 'Libre Baskerville', serif;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 3rem;
+            max-width: 600px;
+        }
+
+        .crescent-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--champagne-gold);
+            animation: gentleFloat 4s ease-in-out infinite;
+            display: block;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .main-heading {
+            font-family: 'Libre Baskerville', serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: var(--ivory);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        .sub-heading {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--gold-light);
+            font-style: italic;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-scholarly {
+            background: transparent;
+            color: var(--champagne-gold);
+            border: 2px solid var(--champagne-gold);
+            padding: 1.2rem 2.5rem;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.1);
+        }
+
+        .btn-scholarly::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-scholarly:hover::before {
+            left: 100%;
+        }
+
+        .btn-scholarly:hover {
+            background: rgba(197, 160, 89, 0.1);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+            letter-spacing: 4px;
+        }
+
+        /* Layer 2: Tribute to Knowledge */
+        .layer-2 {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .parchment-card {
+            background: linear-gradient(135deg, var(--parchment) 0%, #E8E4D9 100%);
+            border: 3px double var(--champagne-gold);
+            border-radius: 2px;
+            padding: 3rem;
+            max-width: 650px;
+            margin: 2rem;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 0 60px rgba(197, 160, 89, 0.1);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .parchment-card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+        }
+
+        .corner-ornament {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--champagne-gold);
+        }
+
+        .corner-ornament.tl { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+        .corner-ornament.tr { top: 15px; right: 15px; border-left: none; border-bottom: none; }
+        .corner-ornament.bl { bottom: 15px; left: 15px; border-right: none; border-top: none; }
+        .corner-ornament.br { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) rotateX(10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .tribute-text {
+            font-family: 'Libre Baskerville', serif;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: #2C3E50;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .tribute-text::first-letter {
+            font-size: 3rem;
+            float: left;
+            line-height: 1;
+            padding-right: 0.5rem;
+            color: var(--champagne-gold);
+            font-family: 'Libre Baskerville', serif;
+        }
+
+        .btn-prayer {
+            background: var(--champagne-gold);
+            color: var(--oxford-navy);
+            border: none;
+            padding: 1rem 2rem;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-prayer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+            background: var(--gold-light);
+        }
+
+        /* Layer 3: Grand Finale */
+        .layer-3 {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, #0f1419 100%);
+            overflow: hidden;
+        }
+
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--champagne-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--champagne-gold), 0 0 20px var(--gold-light);
+            animation: sparkleFloat 8s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { 
+                opacity: 0; 
+                transform: translateY(0) scale(0); 
+            }
+            10% { 
+                opacity: 1; 
+                transform: translateY(-20px) scale(1); 
+            }
+            90% { 
+                opacity: 1; 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translateY(-100px) scale(0); 
+            }
+        }
+
+        .finale-card {
+            background: rgba(255, 255, 240, 0.95);
+            border: 4px double var(--champagne-gold);
+            padding: 3rem;
+            max-width: 700px;
+            margin: 2rem;
+            text-align: center;
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(197, 160, 89, 0.2);
+            position: relative;
+            z-index: 10;
+            animation: certificateEntry 1.5s ease-out;
+        }
+
+        @keyframes certificateEntry {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .seal {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--champagne-gold);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--champagne-gold);
+            animation: sealPulse 3s infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(197, 160, 89, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(197, 160, 89, 0.2); }
+        }
+
+        .finale-heading {
+            font-family: 'Libre Baskerville', serif;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: var(--oxford-navy);
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .finale-text {
+            font-family: 'Crimson Text', serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #34495E;
+            line-height: 2;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .closing-signature {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1rem;
+            color: var(--champagne-gold);
+            margin-top: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+            padding-top: 1.5rem;
+        }
+
+        .decorative-line {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--champagne-gold), transparent);
+            margin: 1.5rem auto;
+            opacity: 0.6;
+        }
+
+        /* Page turn effect overlay */
+        .page-turn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.1) 50%, var(--oxford-navy) 100%);
+            transform-origin: left center;
+            transform: rotateY(0deg);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .page-turn.animating {
+            animation: pageTurn 1.2s ease-in-out;
+        }
+
+        @keyframes pageTurn {
+            0% { opacity: 0; transform: rotateY(0deg); }
+            50% { opacity: 1; transform: rotateY(-90deg); }
+            100% { opacity: 0; transform: rotateY(-180deg); }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .parchment-card, .finale-card {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .watermark {
+                font-size: 12rem;
+            }
+            
+            .corner-ornament {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .content-wrapper {
+                padding: 2rem 1.5rem;
+            }
+            
+            .btn-scholarly, .btn-prayer {
+                padding: 1rem 1.5rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-turn" id="pageTurn"></div>
+
+        <!-- Layer 1: Respectful Greeting -->
+        <div class="layer layer-1 active" id="layer1">
+            <div class="watermark">✍</div>
+            <div class="content-wrapper">
+                <span class="crescent-icon">🌙 ✨</span>
+                <h1 class="main-heading">To My Respected Teacher</h1>
+                <p class="sub-heading">Eid-ul-Fitr Greetings</p>
+                <button class="btn-scholarly" onclick="transitionToLayer(2)">
+                    Open with Gratitude
+                </button>
+            </div>
+        </div>
+
+        <!-- Layer 2: Tribute to Knowledge -->
+        <div class="layer layer-2" id="layer2">
+            <div class="parchment-card">
+                <div class="corner-ornament tl"></div>
+                <div class="corner-ornament tr"></div>
+                <div class="corner-ornament bl"></div>
+                <div class="corner-ornament br"></div>
+                
+                <p class="tribute-text">
+                    Respected Teacher, thank you for being the lighthouse that guides us. Your dedication to our growth is the greatest gift, and on this blessed Eid, I want to express my deepest thanks.
+                </p>
+                
+                <button class="btn-prayer" onclick="transitionToLayer(3)">
+                    A Special Prayer for You...
+                </button>
+            </div>
+        </div>
+
+        <!-- Layer 3: Grand Finale -->
+        <div class="layer layer-3" id="layer3">
+            <div class="sparkle-container" id="sparkles"></div>
+            
+            <div class="finale-card">
+                <div class="seal">🌹</div>
+                <div class="decorative-line"></div>
+                <h2 class="finale-heading">
+                    Eid-ul-Fitr Mubarak<br>
+                    to an Inspirational Mentor! 📖
+                </h2>
+                <div class="decorative-line"></div>
+                <p class="finale-text">
+                    May Allah bless you with health, success, and endless peace for all the lives you touch.
+                </p>
+                <div class="closing-signature">From Your Student</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLayer = 1;
+        const totalLayers = 3;
+
+        function transitionToLayer(targetLayer) {
+            const pageTurn = document.getElementById('pageTurn');
+            const currentLayerEl = document.getElementById(`layer${currentLayer}`);
+            const targetLayerEl = document.getElementById(`layer${targetLayer}`);
+
+            // Trigger page turn animation
+            pageTurn.classList.add('animating');
+
+            setTimeout(() => {
+                // Exit current layer with 3D effect
+                currentLayerEl.classList.remove('active');
+                currentLayerEl.classList.add('exit-left');
+                
+                setTimeout(() => {
+                    currentLayerEl.classList.remove('exit-left');
+                    targetLayerEl.classList.add('active');
+                    currentLayer = targetLayer;
+                    
+                    // Special initialization for layers
+                    if (targetLayer === 3) {
+                        createSparkles();
+                    }
+                    
+                    // Reset page turn
+                    setTimeout(() => {
+                        pageTurn.classList.remove('animating');
+                    }, 200);
+                }, 600);
+            }, 600);
+        }
+
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            container.innerHTML = '';
+            
+            const sparkleCount = window.innerWidth < 768 ? 20 : 35;
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                // Random positioning
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation timing
+                sparkle.style.animationDelay = Math.random() * 8 + 's';
+                sparkle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                
+                // Random size variation
+                const size = Math.random() * 3 + 2;
+                sparkle.style.width = size + 'px';
+                sparkle.style.height = size + 'px';
+                
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('layer1').classList.add('active');
+        });
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            if (currentLayer === 3) {
+                createSparkles();
+            }
+        });
+    </script>
+</body>
+</html>
